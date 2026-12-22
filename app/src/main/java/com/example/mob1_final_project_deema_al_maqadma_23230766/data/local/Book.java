@@ -1,4 +1,4 @@
-package com.example.bookvault.data.local;
+package com.example.mob1_final_project_deema_al_maqadma_23230766.data.local;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -13,14 +13,14 @@ public class Book {
     @PrimaryKey(autoGenerate = true)
     private int id;
 
-    private String title;          // عنوان الكتاب
-    private String author;         // اسم المؤلف
-    private String category;       // التخصص (Technology, Medicine, Psychology, Philosophy, Faith, Literature)
-    private String description;    // نبذة عن الكتاب
+    private final String title;          // عنوان الكتاب
+    private final String author;         // اسم المؤلف
+    private final String category;       // التخصص (Technology, Medicine, Psychology, Philosophy, Faith, Literature)
+    private final String description;    // نبذة عن الكتاب
     private String personalNotes;  // ملاحظات واقتباسات شخصية (قابلة للتعديل)
-    private String webUrl;         // رابط خارجي للكتاب (للـ Implicit Intent)
-    private String imageUri;       // رابط أو اسم صورة الغلاف
-    private float rating;          // تقييم الكتاب (مثلاً 4.8)
+    private final String webUrl;         // رابط خارجي للكتاب (للـ Implicit Intent)
+    private final String imageUri;       // رابط أو اسم صورة الغلاف
+    private final float rating;          // تقييم الكتاب (مثلاً 4.8)
     private String readingStatus;  // حالة القراءة: Reading, Completed, To Read
 
     public Book(String title, String author, String category, String description,

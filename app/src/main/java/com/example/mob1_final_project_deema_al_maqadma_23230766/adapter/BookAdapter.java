@@ -1,4 +1,4 @@
-package com.example.bookvault.adapter;
+package com.example.mob1_final_project_deema_al_maqadma_23230766.adapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -8,7 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.bookvault.R;
-import com.example.bookvault.data.local.Book;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
 import java.util.ArrayList;
 import java.util.List;
 

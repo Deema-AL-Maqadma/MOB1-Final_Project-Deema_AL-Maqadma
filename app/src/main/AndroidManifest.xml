@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MOB1Final_ProjectDeema_ALMaqadma23230766">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

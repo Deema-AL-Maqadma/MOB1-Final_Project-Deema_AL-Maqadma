@@ -1,5 +1,8 @@
-package com.example.bookvault.ui;
+package com.example.mob1_final_project_deema_al_maqadma_23230766.ui;
 
+import static android.os.Build.VERSION_CODES_FULL.R;
+
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -12,11 +15,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.example.bookvault.R;
-import com.example.bookvault.adapter.BookAdapter;
-import com.example.bookvault.data.local.Book;
-import com.example.bookvault.utils.PreferenceHelper;
-import com.example.bookvault.viewmodel.BookViewModel;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.adapter.BookAdapter;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.utils.PreferenceHelper;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
     private Button btnToggle;
     private boolean isGrid;
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -77,8 +79,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 6. زر إضافة كتاب جديد
-        findViewById(R.id.fabAddBook).setOnClickListener(v -> 
-            startActivity(new Intent(MainActivity.this, AddEditBookActivity.class))
+        findViewById(R.id.fabAddBook).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, AddEditBookActivity.class))
         );
     }
 

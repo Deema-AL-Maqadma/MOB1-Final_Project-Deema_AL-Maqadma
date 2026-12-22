@@ -1,4 +1,4 @@
-package com.example.bookvault.ui;
+package com.example.mob1_final_project_deema_al_maqadma_23230766.ui;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -11,8 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ShareCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.bookvault.R;
-import com.example.bookvault.data.local.Book;
-import com.example.bookvault.viewmodel.BookViewModel;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
 
 public class BookDetailsActivity extends AppCompatActivity {
 

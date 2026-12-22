@@ -1,11 +1,11 @@
-package com.example.bookvault.viewmodel;
+package com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel;
 
 import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import com.example.bookvault.data.local.Book;
-import com.example.bookvault.data.repository.BookRepository;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.data.repository.BookRepository;
 import java.util.List;
 
 public class BookViewModel extends AndroidViewModel {

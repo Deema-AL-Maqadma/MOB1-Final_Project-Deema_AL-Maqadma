@@ -1,4 +1,4 @@
-package com.example.bookvault.data.local;
+package com.example.mob1_final_project_deema_al_maqadma_23230766.data.local;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
