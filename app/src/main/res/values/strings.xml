@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">MOB1-Final_Project-Deema_AL-Maqadma-23230766</string>
+    <string name="official_site">Official Site</string>
+    <string name="share_book">Share Book</string>
+    <string name="my_personal_notes">My Personal Notes:</string>
+    <string name="write_your_notes_about_this_book">Write your notes about this book...</string>
+    <string name="save_notes_to_room_db">Save Notes to Room DB</string>
+    <string name="delete_book_from_database">Delete Book from Database</string>
+    <string name="description_amp_summary"><![CDATA[Description & Summary]]></string>
 </resources>
