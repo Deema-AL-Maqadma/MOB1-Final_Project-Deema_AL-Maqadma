@@ -42,26 +42,25 @@ public abstract class AppDatabase extends RoomDatabase {
             databaseWriteExecutor.execute(() -> {
                 BookDao dao = INSTANCE.bookDao();
 
-                // استخدام أيقونة التطبيق الافتراضية R.mipmap.ic_launcher كغلاف مؤقت للكتب
                 dao.insert(new Book("Clean Code", "Robert C. Martin", "Technology",
                         "A Handbook of Agile Software Craftsmanship.", "Focus on meaningful names and functions.",
-                        "https://www.oreilly.com", R.mipmap.ic_launcher));
+                        "https://www.oreilly.com", R.drawable.book_clean_code));
 
                 dao.insert(new Book("Human Anatomy & Physiology", "Elaine N. Marieb", "Medicine",
                         "Comprehensive visual guide to human body systems.", "Review cardiovascular chapters.",
-                        "https://www.nih.gov", R.mipmap.ic_launcher));
+                        "https://www.nih.gov", R.drawable.book_anatomy));
 
                 dao.insert(new Book("Atomic Habits", "James Clear", "Psychology",
                         "Tiny Changes, Remarkable Results.", "Make good habits obvious and attractive.",
-                        "https://jamesclear.com", R.mipmap.ic_launcher));
+                        "https://jamesclear.com", R.drawable.book_atomic_habits));
 
                 dao.insert(new Book("Meditations", "Marcus Aurelius", "Philosophy",
                         "Private notes on Stoic philosophy and duty.", "You have power over your mind, not outside events.",
-                        "https://plato.stanford.edu", R.mipmap.ic_launcher));
+                        "https://plato.stanford.edu", R.drawable.book_meditations));
 
                 dao.insert(new Book("The Brothers Karamazov", "Fyodor Dostoevsky", "Literature",
                         "A passionate philosophical novel of spiritual drama.", "Explores faith, doubt, and free will.",
-                        "https://gutenberg.org", R.mipmap.ic_launcher));
+                        "https://gutenberg.org", R.drawable.book_karamazov));
             });
         }
     };
