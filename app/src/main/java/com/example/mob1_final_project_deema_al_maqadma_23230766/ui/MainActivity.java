@@ -1,33 +1,30 @@
 package com.example.mob1_final_project_deema_al_maqadma_23230766.ui;
 
-import static android.os.Build.VERSION_CODES_FULL.R;
-
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.adapter.BookAdapter;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.utils.PreferenceHelper;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class MainActivity extends AppCompatActivity {
 
-    private BookViewModel viewModel;
+    private BookViewModel bookViewModel;
     private RecyclerView recyclerView;
     private BookAdapter adapter;
     private Button btnToggle;
     private boolean isGrid;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,64 +32,67 @@ public class MainActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.rvBooks);
         btnToggle = findViewById(R.id.btnToggleLayout);
-        EditText etSearch = findViewById(R.id.etSearch);
+        FloatingActionButton fabAdd = findViewById(R.id.fabAddBook);
 
-        // 1. استرجاع حالة العرض المحفوظة من SharedPreferences
+        adapter = new BookAdapter(this);
+        recyclerView.setAdapter(adapter);
+
+        // 1. استرجاع نمط العرض المحفوظ من SharedPreferences
         isGrid = PreferenceHelper.isGridLayout(this);
         applyLayoutManager();
 
-        // 2. إعداد الـ Adapter وربط النقر للانتقال لشاشة التفاصيل (Explicit Intent)
-        adapter = new BookAdapter(this, book -> {
-            Intent intent = new Intent(MainActivity.this, BookDetailsActivity.class);
-            intent.putExtra("BOOK_ID", book.getId());
-            intent.putExtra("BOOK_TITLE", book.getTitle());
-            intent.putExtra("BOOK_AUTHOR", book.getAuthor());
-            intent.putExtra("BOOK_CATEGORY", book.getCategory());
-            intent.putExtra("BOOK_DESC", book.getDescription());
-            intent.putExtra("BOOK_NOTES", book.getPersonalNotes());
-            intent.putExtra("BOOK_URL", book.getWebUrl());
-            startActivity(intent);
-        });
-        recyclerView.setAdapter(adapter);
-
-        // 3. ربط الـ ViewModel ومراقبة الـ LiveData
-        viewModel = new ViewModelProvider(this).get(BookViewModel.class);
-        viewModel.getAllBooks().observe(this, books -> {
-            adapter.setBooks(books);
+        // 2. ربط الـ ViewModel ومراقبة الـ LiveData (تحديث الواجهة تلقائياً عند أي تغيير)
+        bookViewModel = new ViewModelProvider(this).get(BookViewModel.class);
+        bookViewModel.getAllBooks().observe(this, books -> {
+            if (books != null && books.isEmpty()) {
+                // إضافة كتب أولية إذا كانت قاعدة البيانات جديدة وفارغة
+                populateInitialBooks();
+            } else {
+                adapter.setBooks(books);
+            }
         });
 
-        // 4. زر التبديل بين Linear و Grid وحفظ الاختيار
+        // 3. برمجة زر التبديل بين Linear و Grid وحفظ الاختيار
         btnToggle.setOnClickListener(v -> {
             isGrid = !isGrid;
-            PreferenceHelper.setLayoutAsGrid(MainActivity.this, isGrid);
+            PreferenceHelper.setLayoutMode(MainActivity.this, isGrid);
             applyLayoutManager();
-            Toast.makeText(this, isGrid ? "Grid View Enabled" : "List View Enabled", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, isGrid ? "Switched to Grid View" : "Switched to Linear View", Toast.LENGTH_SHORT).show();
         });
 
-        // 5. البحث اللحظي
-        etSearch.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int count, int after) {
-                viewModel.searchBooks(s.toString()).observe(MainActivity.this, books -> adapter.setBooks(books));
-            }
-            @Override public void afterTextChanged(Editable s) {}
-        });
-
-        // 6. زر إضافة كتاب جديد
-        findViewById(R.id.fabAddBook).setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, AddEditBookActivity.class))
-        );
+        // 4. زر إضافة كتاب جديد (CRUD: Insert)
+        fabAdd.setOnClickListener(v -> showQuickAddDialog());
     }
 
+    @SuppressLint("SetTextI18n")
     private void applyLayoutManager() {
         if (isGrid) {
             recyclerView.setLayoutManager(new GridLayoutManager(this, 2));
-            btnToggle.setText("List");
-            adapter.setGridMode(true);
+            btnToggle.setText("Linear View");
         } else {
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            btnToggle.setText("Grid");
-            adapter.setGridMode(false);
+            btnToggle.setText("Grid View");
         }
+    }
+
+    private void populateInitialBooks() {
+        bookViewModel.insert(new Book("Clean Code", "Robert C. Martin", "Software", "A Handbook of Agile Software Craftsmanship.", "Must read for every developer.", "https://www.oreilly.com", R.drawable.ic_launcher_background));
+        bookViewModel.insert(new Book("The Pragmatic Programmer", "Andrew Hunt", "Engineering", "Your Journey to Mastery in Software.", "Focus on continuous improvement.", "https://pragprog.com", R.drawable.ic_launcher_background));
+        bookViewModel.insert(new Book("Android Programming", "Bill Phillips", "Mobile Dev", "The Big Nerd Ranch Guide for Android.", "Covers Room, ViewModel and Intents.", "https://bignerdranch.com", R.drawable.ic_launcher_background));
+        bookViewModel.insert(new Book("Design Patterns", "Erich Gamma", "Architecture", "Elements of Reusable Object-Oriented Software.", "GoF Classic Patterns reference.", "https://wikipedia.org", R.drawable.ic_launcher_background));
+    }
+
+    private void showQuickAddDialog() {
+        // حوار بسيط وسريع لإضافة كتاب جديد إلى الـ Room Database
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Quick Add Book");
+        builder.setMessage("Add a new sample programming book to your library database?");
+        builder.setPositiveButton("Add", (dialog, which) -> {
+            Book newBook = new Book("Refactoring", "Martin Fowler", "Architecture", "Improving the Design of Existing Code.", "New book added to library.", "https://martinfowler.com", R.drawable.ic_launcher_background);
+            bookViewModel.insert(newBook);
+            Toast.makeText(this, "Book added to Room DB!", Toast.LENGTH_SHORT).show();
+        });
+        builder.setNegativeButton("Cancel", null);
+        builder.show();
     }
 }
