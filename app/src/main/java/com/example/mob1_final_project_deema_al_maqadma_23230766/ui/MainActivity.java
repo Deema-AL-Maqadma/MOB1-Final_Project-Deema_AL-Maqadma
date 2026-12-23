@@ -76,10 +76,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void populateInitialBooks() {
-        bookViewModel.insert(new Book("Clean Code", "Robert C. Martin", "Software", "A Handbook of Agile Software Craftsmanship.", "Must read for every developer.", "https://www.oreilly.com", R.drawable.ic_launcher_background));
-        bookViewModel.insert(new Book("The Pragmatic Programmer", "Andrew Hunt", "Engineering", "Your Journey to Mastery in Software.", "Focus on continuous improvement.", "https://pragprog.com", R.drawable.ic_launcher_background));
-        bookViewModel.insert(new Book("Android Programming", "Bill Phillips", "Mobile Dev", "The Big Nerd Ranch Guide for Android.", "Covers Room, ViewModel and Intents.", "https://bignerdranch.com", R.drawable.ic_launcher_background));
-        bookViewModel.insert(new Book("Design Patterns", "Erich Gamma", "Architecture", "Elements of Reusable Object-Oriented Software.", "GoF Classic Patterns reference.", "https://wikipedia.org", R.drawable.ic_launcher_background));
+        bookViewModel.insert(new Book("Clean Code", "Robert C. Martin", "Software", "A Handbook of Agile Software Craftsmanship.", "Must read for every developer.", "https://www.oreilly.com", R.drawable.book_clean_code));
+        bookViewModel.insert(new Book("The Pragmatic Programmer", "Andrew Hunt", "Engineering", "Your Journey to Mastery in Software.", "Focus on continuous improvement.", "https://pragprog.com", R.drawable.book_pragmatic_programmer));
+        bookViewModel.insert(new Book("Android Programming", "Bill Phillips", "Mobile Dev", "The Big Nerd Ranch Guide for Android.", "Covers Room, ViewModel and Intents.", "https://bignerdranch.com", R.drawable.book_android_programming));
+        bookViewModel.insert(new Book("Design Patterns", "Erich Gamma", "Architecture", "Elements of Reusable Object-Oriented Software.", "GoF Classic Patterns reference.", "https://wikipedia.org", R.drawable.book_design_patterns));
     }
 
     private void showQuickAddDialog() {
@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         builder.setTitle("Quick Add Book");
         builder.setMessage("Add a new sample programming book to your library database?");
         builder.setPositiveButton("Add", (dialog, which) -> {
-            Book newBook = new Book("Refactoring", "Martin Fowler", "Architecture", "Improving the Design of Existing Code.", "New book added to library.", "https://martinfowler.com", R.drawable.ic_launcher_background);
+            Book newBook = new Book("Refactoring", "Martin Fowler", "Architecture", "Improving the Design of Existing Code.", "New book added to library.", "https://martinfowler.com", R.drawable.book_refactoring);
             bookViewModel.insert(newBook);
             Toast.makeText(this, "Book added to Room DB!", Toast.LENGTH_SHORT).show();
         });
