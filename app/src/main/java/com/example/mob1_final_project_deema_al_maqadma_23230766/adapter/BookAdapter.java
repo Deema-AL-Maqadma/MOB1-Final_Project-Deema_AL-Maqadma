@@ -1,14 +1,18 @@
 package com.example.mob1_final_project_deema_al_maqadma_23230766.adapter;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.example.bookvault.R;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.ui.BookDetailsActivity;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,63 +20,63 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
 
     private final Context context;
     private List<Book> books = new ArrayList<>();
-    private final OnBookClickListener listener;
-    private boolean isGridMode = false;
 
-    public interface OnBookClickListener {
-        void onBookClick(Book book);
-    }
-
-    public BookAdapter(Context context, OnBookClickListener listener) {
+    public BookAdapter(Context context) {
         this.context = context;
-        this.listener = listener;
     }
 
-    public void setGridMode(boolean gridMode) {
-        this.isGridMode = gridMode;
-        notifyDataSetChanged();
-    }
+    public static class BookViewHolder extends RecyclerView.ViewHolder {
+        ImageView ivThumb;
+        TextView tvTitle, tvAuthor, tvCategory;
 
-    public void setBooks(List<Book> books) {
-        this.books = books;
-        notifyDataSetChanged();
+        public BookViewHolder(@NonNull View itemView) {
+            super(itemView);
+            ivThumb = itemView.findViewById(R.id.ivBookThumb);
+            tvTitle = itemView.findViewById(R.id.tvBookTitle);
+            tvAuthor = itemView.findViewById(R.id.tvBookAuthor);
+            tvCategory = itemView.findViewById(R.id.tvBookCategory);
+        }
     }
 
     @NonNull
     @Override
     public BookViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // استخدام تصميم الشبكة إذا كان الـ Grid مفعلاً، وتصميم القائمة إذا كان خطياً
-        int layoutId = isGridMode ? R.layout.item_book_grid : R.layout.item_book_linear;
-        View view = LayoutInflater.from(context).inflate(layoutId, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.item_book, parent, false);
         return new BookViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull BookViewHolder holder, int position) {
         Book current = books.get(position);
+
         holder.tvTitle.setText(current.getTitle());
         holder.tvAuthor.setText(current.getAuthor());
         holder.tvCategory.setText(current.getCategory());
+        holder.ivThumb.setImageResource(current.getImageRes());
 
-        if (holder.tvRating != null) {
-            holder.tvRating.setText(String.valueOf(current.getRating()));
-        }
-
-        holder.itemView.setOnClickListener(v -> listener.onBookClick(current));
+        // فتح شاشة التفاصيل بـ Explicit Intent وتمرير كافة البيانات
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, BookDetailsActivity.class);
+            intent.putExtra("BOOK_ID", current.getId());
+            intent.putExtra("BOOK_TITLE", current.getTitle());
+            intent.putExtra("BOOK_AUTHOR", current.getAuthor());
+            intent.putExtra("BOOK_CATEGORY", current.getCategory());
+            intent.putExtra("BOOK_DESC", current.getDescription());
+            intent.putExtra("BOOK_NOTES", current.getNotes());
+            intent.putExtra("BOOK_URL", current.getWebUrl());
+            intent.putExtra("BOOK_IMAGE", current.getImageRes());
+            context.startActivity(intent);
+        });
     }
 
     @Override
-    public int getItemCount() { return books.size(); }
+    public int getItemCount() {
+        return books.size();
+    }
 
-    public static class BookViewHolder extends RecyclerView.ViewHolder {
-        TextView tvTitle, tvAuthor, tvCategory, tvRating;
-
-        public BookViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tvTitle = itemView.findViewById(R.id.tvBookTitle);
-            tvAuthor = itemView.findViewById(R.id.tvBookAuthor);
-            tvCategory = itemView.findViewById(R.id.tvBookCategory);
-            tvRating = itemView.findViewById(R.id.tvBookRating);
-        }
+    @SuppressLint("NotifyDataSetChanged")
+    public void setBooks(List<Book> books) {
+        this.books = books;
+        notifyDataSetChanged();
     }
 }
