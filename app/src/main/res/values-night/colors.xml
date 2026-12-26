@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- الألوان الأساسية في الوضع الليلي -->
-    <color name="navy_primary">#283463</color>
-    <color name="purple_accent">#8D72E1</color>
-    <color name="purple_soft">#2B2440</color>
-    <color name="amber_rating">#E8B24B</color>
+    <!-- ألوان الوضع الليلي مع تباين واضح للنصوص والأزرار -->
+    <color name="navy_primary">#1D274D</color>
+    <color name="purple_accent">#9D85F2</color>
+    <color name="purple_soft">#EFEAFF</color>
+    <color name="amber_rating">#F2BE54</color>
 
     <!-- الخلفيات والأسطح -->
-    <color name="bg_screen_light">#111019</color>
-    <color name="surface_card_light">#1B1928</color>
-    <color name="border_subtle_light">#2F2B44</color>
+    <color name="bg_screen_light">#0E0D14</color>
+    <color name="surface_card_light">#191724</color>
+    <color name="border_subtle_light">#322D4A</color>
 
     <!-- النصوص والحالات -->
-    <color name="text_primary_light">#F3F1FA</color>
-    <color name="text_secondary_light">#B4AFC9</color>
+    <color name="text_primary_light">#F6F4FC</color>
+    <color name="text_secondary_light">#C6C1DC</color>
     <color name="danger_delete">#EF5350</color>
     <color name="danger_soft">#381E22</color>
     <color name="success_done">#4DB68B</color>

@@ -192,17 +192,21 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEditBook"
-            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:minHeight="48dp"
+            android:minHeight="50dp"
             android:text="@string/edit_book_details"
             android:textAllCaps="false"
+            android:textColor="@color/text_primary_light"
+            android:textSize="14sp"
+            app:backgroundTint="@color/surface_card_light"
             app:cornerRadius="@dimen/button_corner_radius"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rowIntents" />
+            app:layout_constraintTop_toBottomOf="@id/rowIntents"
+            app:strokeColor="@color/purple_accent"
+            app:strokeWidth="1.5dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDeleteBook"
