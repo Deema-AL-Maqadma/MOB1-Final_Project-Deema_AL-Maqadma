@@ -24,4 +24,5 @@
     <string name="book_title">Book Title</string>
     <string name="edit_book_details">Edit Book Details</string>
     <string name="trash_is_currently_empty">Trash is currently empty.</string>
+    <string name="trash">Trash</string>
 </resources>

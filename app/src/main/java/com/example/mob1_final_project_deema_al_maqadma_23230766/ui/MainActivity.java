@@ -71,6 +71,13 @@ public class MainActivity extends AppCompatActivity {
         bookViewModel.getAllBooks().observe(this, books -> bookAdapter.setBooks(books));
     }
 
+    // فتح شاشة سلة المحذوفات من القائمة العلوية أو بالضغطة الطويلة على زر التبديل
+    private void openTrashScreen() {
+        Intent intent = new Intent(MainActivity.this, TrashActivity.class);
+        startActivity(intent);
+    }
+
+
     // ربط أزرار التبديل والإضافة
     private void setupListeners() {
         btnToggleLayout.setOnClickListener(v -> {
@@ -85,6 +92,18 @@ public class MainActivity extends AppCompatActivity {
         fabAddBook.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AddEditBookActivity.class);
             startActivity(intent);
+        });
+        topAppBar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_open_trash) {
+                openTrashScreen();
+                return true;
+            }
+            return false;
+        });
+
+        btnToggleLayout.setOnLongClickListener(v -> {
+            openTrashScreen();
+            return true;
         });
     }
 
