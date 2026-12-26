@@ -38,7 +38,7 @@ public abstract class LexiconDatabase extends RoomDatabase {
                                     "lexicon_shelf_database"
                             )
                             .addCallback(seedDatabaseCallback)
-                            .fallbackToDestructiveMigration()
+                            .fallbackToDestructiveMigration(true)
                             .build();
                 }
             }
