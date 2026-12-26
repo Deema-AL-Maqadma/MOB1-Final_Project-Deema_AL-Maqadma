@@ -14,4 +14,13 @@
     <string name="bookvault_library">BookVault Library</string>
     <string name="linear_view">Linear View</string>
     <string name="book_subtitle">Multi-Domain Book Vault</string>
+    <string name="category">Category</string>
+    <string name="rating_0_0_5_0">Rating (0.0 - 5.0)</string>
+    <string name="reference_url_https">Reference URL (https://...)</string>
+    <string name="description_amp_summary_"><![CDATA[Description & Summary]]></string>
+    <string name="save_book">Save Book</string>
+    <string name="reading_status">Reading Status</string>
+    <string name="author">Author</string>
+    <string name="book_title">Book Title</string>
+    <string name="edit_book_details">Edit Book Details</string>
 </resources>
