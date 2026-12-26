@@ -14,7 +14,6 @@ import androidx.core.app.ShareCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
-import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
 
 public class BookDetailsActivity extends AppCompatActivity {

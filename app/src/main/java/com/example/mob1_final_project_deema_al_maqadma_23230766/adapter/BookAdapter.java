@@ -11,7 +11,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
-import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.ui.BookDetailsActivity;
 import java.util.ArrayList;
 import java.util.List;

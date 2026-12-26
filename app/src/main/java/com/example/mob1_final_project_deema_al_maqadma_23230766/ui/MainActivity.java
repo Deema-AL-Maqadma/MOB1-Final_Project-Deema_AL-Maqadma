@@ -12,8 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.adapter.BookAdapter;
-import com.example.mob1_final_project_deema_al_maqadma_23230766.data.local.Book;
-import com.example.mob1_final_project_deema_al_maqadma_23230766.utils.PreferenceHelper;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
