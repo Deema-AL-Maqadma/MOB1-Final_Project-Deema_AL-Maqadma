@@ -1,9 +1,12 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MOB1Final_ProjectDeema_ALMaqadma23230766" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.LexiconShelf" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_primary</item>
+        <item name="colorSecondary">@color/purple_accent</item>
+        <item name="android:colorBackground">@color/bg_screen_light</item>
+        <item name="colorSurface">@color/surface_card_light</item>
+        <item name="colorOnSurface">@color/text_primary_light</item>
     </style>
 
-    <style name="Theme.MOB1Final_ProjectDeema_ALMaqadma23230766" parent="Base.Theme.MOB1Final_ProjectDeema_ALMaqadma23230766" />
+    <style name="Theme.LexiconShelf" parent="Base.Theme.LexiconShelf" />
 </resources>
