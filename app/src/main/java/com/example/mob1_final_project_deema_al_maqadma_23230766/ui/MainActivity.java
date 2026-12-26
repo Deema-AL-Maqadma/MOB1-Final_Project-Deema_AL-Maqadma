@@ -14,6 +14,7 @@ import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.adapter.BookAdapter;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.utils.LayoutPrefsManager;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -24,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BOOK_ID = "extra_book_id";
 
+    private MaterialToolbar topAppBar;
     private RecyclerView rvBooks;
     private MaterialButton btnToggleLayout;
     private FloatingActionButton fabAddBook;
@@ -49,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
 
     // ربط عناصر الواجهة
     private void initViews() {
+        topAppBar = findViewById(R.id.topAppBar);
         rvBooks = findViewById(R.id.rvBooks);
         btnToggleLayout = findViewById(R.id.btnToggleLayout);
         fabAddBook = findViewById(R.id.fabAddBook);
@@ -77,8 +80,7 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-
-    // ربط أزرار التبديل والإضافة
+    // ربط أزرار التبديل والإضافة وسلة المحذوفات
     private void setupListeners() {
         btnToggleLayout.setOnClickListener(v -> {
             isGridLayout = !isGridLayout;
@@ -93,6 +95,7 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, AddEditBookActivity.class);
             startActivity(intent);
         });
+
         topAppBar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_open_trash) {
                 openTrashScreen();
