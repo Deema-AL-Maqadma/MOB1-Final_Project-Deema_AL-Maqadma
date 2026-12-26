@@ -29,7 +29,6 @@ public class MainActivity extends AppCompatActivity {
     private FloatingActionButton fabAddBook;
 
     private BookAdapter bookAdapter;
-    private BookViewModel bookViewModel;
     private LayoutPrefsManager prefsManager;
 
     private boolean isGridLayout;
@@ -68,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
 
     // مراقبة التحديثات الحية من ViewModel/LiveData
     private void setupViewModelObserver() {
-        bookViewModel = new ViewModelProvider(this).get(BookViewModel.class);
+        BookViewModel bookViewModel = new ViewModelProvider(this).get(BookViewModel.class);
         bookViewModel.getAllBooks().observe(this, books -> bookAdapter.setBooks(books));
     }
 
