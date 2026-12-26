@@ -40,7 +40,7 @@ LexiconShelf is a modern, high-performance Native Android application developed 
 3. Build and run on a device/emulator (`minSdk 24+`), or generate the APK via **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
 
 ## Official Submission Deliverables
-- **APK Release:** [Download LexiconShelf APK](../../releases)
+- **APK Release:** [Download LexiconShelf APK]([../../releases](https://github.com/Deema-AL-Maqadma/MOB1-Final_Project-Deema_AL-Maqadma/releases/download/v1.0.0/app-debug.apk))
 - **Demonstration Video (8–10 min):** `ADD_VIDEO_LINK_HERE`
 
 ## Environment & Tools
