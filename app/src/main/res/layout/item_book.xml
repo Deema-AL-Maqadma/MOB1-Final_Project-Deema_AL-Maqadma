@@ -5,104 +5,100 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/card_margin_horizontal"
-    android:layout_marginVertical="@dimen/card_margin_vertical"
+    android:layout_marginHorizontal="6dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
     app:cardBackgroundColor="@color/surface_card_light"
     app:cardCornerRadius="@dimen/card_corner_radius"
     app:cardElevation="@dimen/card_elevation"
     app:strokeColor="@color/border_subtle_light"
     app:strokeWidth="1dp">
 
-<androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/card_padding">
-
-        <!-- غلاف الكتاب مع إطار وحواف مريحة -->
-        <ImageView
-            android:id="@+id/ivBookCover"
-            android:layout_width="@dimen/cover_list_width"
-            android:layout_height="@dimen/cover_list_height"
-            android:background="@drawable/bg_cover_frame"
-            android:contentDescription="@string/book_cover_desc"
-            android:padding="2dp"
-            android:scaleType="centerCrop"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_book_placeholder" />
-
-        <!-- عنوان الكتاب -->
-        <TextView
-            android:id="@+id/tvBookTitle"
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/text_primary_light"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/ivBookCover"
-            app:layout_constraintTop_toTopOf="@id/ivBookCover"
-            tools:text="Clean Code" />
+            android:padding="@dimen/card_padding">
 
-        <!-- اسم المؤلف -->
-        <TextView
-            android:id="@+id/tvBookAuthor"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/text_secondary_light"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@id/tvBookTitle"
-            app:layout_constraintTop_toBottomOf="@id/tvBookTitle"
-            tools:text="Robert C. Martin" />
+                <ImageView
+                    android:id="@+id/ivBookCover"
+                    android:layout_width="@dimen/cover_list_width"
+                    android:layout_height="@dimen/cover_list_height"
+                    android:background="@drawable/bg_cover_frame"
+                    android:contentDescription="@string/book_cover_desc"
+                    android:padding="2dp"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/ic_book_placeholder" />
 
-        <!-- شارة التصنيف وحالة القراءة -->
-        <TextView
-            android:id="@+id/tvBookCategory"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_category_badge"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:textColor="@color/purple_accent"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/tvBookTitle"
-            app:layout_constraintTop_toBottomOf="@id/tvBookAuthor"
-            tools:text="Technology" />
+                <TextView
+                    android:id="@+id/tvBookTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ivBookCover"
+                    app:layout_constraintTop_toTopOf="@id/ivBookCover"
+                    tools:text="Clean Code" />
 
-        <TextView
-            android:id="@+id/tvReadingStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:textColor="@color/text_secondary_light"
-            android:textSize="12sp"
-            app:layout_constraintBottom_toBottomOf="@id/tvBookCategory"
-            app:layout_constraintStart_toEndOf="@id/tvBookCategory"
-            app:layout_constraintTop_toTopOf="@id/tvBookCategory"
-            tools:text="• Reading" />
+                <TextView
+                    android:id="@+id/tvBookAuthor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary_light"
+                    android:textSize="13sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/tvBookTitle"
+                    app:layout_constraintTop_toBottomOf="@id/tvBookTitle"
+                    tools:text="Robert C. Martin" />
 
-        <!-- التقييم -->
-        <TextView
-            android:id="@+id/tvBookRating"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/amber_rating"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/ivBookCover"
-            app:layout_constraintStart_toStartOf="@id/tvBookTitle"
-            tools:text="★ 4.8" />
+                <TextView
+                    android:id="@+id/tvBookCategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_category_badge"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/purple_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="@id/tvBookTitle"
+                    app:layout_constraintTop_toBottomOf="@id/tvBookAuthor"
+                    tools:text="Technology" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/tvReadingStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="@color/text_secondary_light"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@id/tvBookCategory"
+                    app:layout_constraintStart_toEndOf="@id/tvBookCategory"
+                    app:layout_constraintTop_toTopOf="@id/tvBookCategory"
+                    tools:text="• Reading" />
+
+                <TextView
+                    android:id="@+id/tvBookRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/amber_rating"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/ivBookCover"
+                    app:layout_constraintStart_toStartOf="@id/tvBookTitle"
+                    tools:text="★ 4.8" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

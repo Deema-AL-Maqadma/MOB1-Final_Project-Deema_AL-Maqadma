@@ -6,15 +6,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_screen_light"
+    android:fitsSystemWindows="true"
     tools:context=".ui.MainActivity">
 
-    <!-- شريط علوي أنيق بهوية LexiconShelf -->
+    <!-- شريط علوي أعرض مع مساحة علوية آمنة عن الساعة والبطارية -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/topAppBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:minHeight="84dp"
         android:background="@color/navy_primary"
-        android:paddingHorizontal="8dp"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -23,13 +27,14 @@
         app:title="@string/app_name"
         app:titleTextColor="@android:color/white">
 
-        <!-- زر تبديل العرض بين Linear و Grid -->
+        <!-- زر التبديل بين Linear و Grid -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnToggleLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginEnd="8dp"
+            android:layout_gravity="end|center_vertical"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/grid_view"
             android:textColor="@color/navy_primary"
             android:textSize="12sp"
@@ -37,7 +42,7 @@
             app:cornerRadius="12dp" />
     </com.google.android.material.appbar.MaterialToolbar>
 
-    <!-- قائمة الكتب الديناميكية مع هوامش مريحة عن الحواف -->
+    <!-- قائمة الكتب مع هوامش مريحة وأمان سفلي -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvBooks"
         android:layout_width="0dp"
@@ -45,7 +50,7 @@
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/screen_horizontal_padding"
         android:paddingTop="@dimen/screen_vertical_padding"
-        android:paddingBottom="88dp"
+        android:paddingBottom="112dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -58,7 +63,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="32dp"
         android:contentDescription="@string/add_new_book"
         app:backgroundTint="@color/purple_accent"
         app:layout_constraintBottom_toBottomOf="parent"
