@@ -17,11 +17,13 @@ public class BookRepository {
 
     private final BookDao bookDao;
     private final LiveData<List<BookEntity>> allBooks;
+    private final LiveData<List<BookEntity>> deletedBooks;
 
     public BookRepository(Application application) {
         LexiconDatabase database = LexiconDatabase.getDatabase(application);
         bookDao = database.bookDao();
         allBooks = bookDao.getAllBooks();
+        deletedBooks = bookDao.getDeletedBooks();
     }
 
     public LiveData<List<BookEntity>> getAllBooks() {
@@ -32,6 +34,10 @@ public class BookRepository {
         return bookDao.getBookById(bookId);
     }
 
+    public LiveData<List<BookEntity>> getDeletedBooks() {
+        return deletedBooks;
+    }
+
     public void insertBook(BookEntity book) {
         LexiconDatabase.databaseWriteExecutor.execute(() -> bookDao.insertBook(book));
     }
@@ -40,7 +46,15 @@ public class BookRepository {
         LexiconDatabase.databaseWriteExecutor.execute(() -> bookDao.updateBook(book));
     }
 
-    public void deleteBook(BookEntity book) {
-        LexiconDatabase.databaseWriteExecutor.execute(() -> bookDao.deleteBook(book));
+    public void softDeleteBook(int bookId) {
+        LexiconDatabase.databaseWriteExecutor.execute(() -> bookDao.softDeleteBook(bookId));
+    }
+
+    public void restoreBook(int bookId) {
+        LexiconDatabase.databaseWriteExecutor.execute(() -> bookDao.restoreBook(bookId));
+    }
+
+    public void deleteBookPermanently(BookEntity book) {
+        LexiconDatabase.databaseWriteExecutor.execute(() -> bookDao.deleteBookPermanently(book));
     }
 }

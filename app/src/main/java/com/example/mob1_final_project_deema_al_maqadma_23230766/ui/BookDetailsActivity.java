@@ -130,12 +130,12 @@ public class BookDetailsActivity extends AppCompatActivity {
         if (currentBook == null) return;
 
         new AlertDialog.Builder(this)
-                .setTitle("Confirm Deletion")
-                .setMessage("Are you sure you want to delete \"" + currentBook.getTitle() + "\" from LexiconShelf?")
+                .setTitle("Move to Trash")
+                .setMessage("Move \"" + currentBook.getTitle() + "\" to Trash? You can restore it later.")
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Delete", (dialog, which) -> {
-                    bookViewModel.deleteBook(currentBook);
-                    Toast.makeText(this, "Book deleted from Room DB", Toast.LENGTH_SHORT).show();
+                .setPositiveButton("Move", (dialog, which) -> {
+                    bookViewModel.softDeleteBook(currentBook.getId());
+                    Toast.makeText(this, "Moved to Trash", Toast.LENGTH_SHORT).show();
                     finish();
                 })
                 .show();

@@ -18,7 +18,7 @@ import java.util.concurrent.Executors;
 /**
  * قاعدة بيانات Room الرئيسية (Singleton) مع تعبئة أولية للكتب عند أول تشغيل.
  */
-@Database(entities = {BookEntity.class}, version = 1, exportSchema = false)
+@Database(entities = {BookEntity.class}, version = 2, exportSchema = false)
 public abstract class LexiconDatabase extends RoomDatabase {
 
     public abstract BookDao bookDao();
@@ -38,6 +38,7 @@ public abstract class LexiconDatabase extends RoomDatabase {
                                     "lexicon_shelf_database"
                             )
                             .addCallback(seedDatabaseCallback)
+                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }

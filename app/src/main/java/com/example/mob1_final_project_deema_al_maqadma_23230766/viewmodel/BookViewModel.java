@@ -18,11 +18,13 @@ public class BookViewModel extends AndroidViewModel {
 
     private final BookRepository repository;
     private final LiveData<List<BookEntity>> allBooks;
+    private final LiveData<List<BookEntity>> deletedBooks;
 
     public BookViewModel(@NonNull Application application) {
         super(application);
         repository = new BookRepository(application);
         allBooks = repository.getAllBooks();
+        deletedBooks = repository.getDeletedBooks();
     }
 
     public LiveData<List<BookEntity>> getAllBooks() {
@@ -33,6 +35,10 @@ public class BookViewModel extends AndroidViewModel {
         return repository.getBookById(bookId);
     }
 
+    public LiveData<List<BookEntity>> getDeletedBooks() {
+        return deletedBooks;
+    }
+
     public void insertBook(BookEntity book) {
         repository.insertBook(book);
     }
@@ -41,7 +47,15 @@ public class BookViewModel extends AndroidViewModel {
         repository.updateBook(book);
     }
 
-    public void deleteBook(BookEntity book) {
-        repository.deleteBook(book);
+    public void softDeleteBook(int bookId) {
+        repository.softDeleteBook(bookId);
+    }
+
+    public void restoreBook(int bookId) {
+        repository.restoreBook(bookId);
+    }
+
+    public void deleteBookPermanently(BookEntity book) {
+        repository.deleteBookPermanently(book);
     }
 }
