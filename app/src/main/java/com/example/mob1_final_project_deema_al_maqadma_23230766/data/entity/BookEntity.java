@@ -21,6 +21,7 @@ public class BookEntity {
     private float rating;          // التقييم من 5
     private String resourceUrl;    // رابط المرجع للـ Implicit Intent
     private int coverResId;        // معرف صورة الغلاف في drawable
+    private boolean isDeleted; // false = في المكتبة، true = في سلة المحذوفات
 
     public BookEntity(String title,
                       String author,
@@ -40,6 +41,7 @@ public class BookEntity {
         this.rating = rating;
         this.resourceUrl = resourceUrl;
         this.coverResId = coverResId;
+        this.isDeleted = false;
     }
 
     // --- Getters & Setters ---
@@ -72,4 +74,7 @@ public class BookEntity {
 
     public int getCoverResId() { return coverResId; }
     public void setCoverResId(int coverResId) { this.coverResId = coverResId; }
+
+    public boolean isDeleted() { return isDeleted; }
+    public void setDeleted(boolean deleted) { isDeleted = deleted; }
 }
