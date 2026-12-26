@@ -14,7 +14,7 @@ LexiconShelf is a modern, high-performance Native Android application developed 
 ![LexiconShelf Light Mode Mockup.jpeg](https://github.com/Deema-AL-Maqadma/MOB1-Final_Project-Deema_AL-Maqadma/blob/master/LexiconShelf%20Light%20Mode%20Mockup.jpeg)
 
 ### Dark Mode Mockup
-![LexiconShelf Dark Mode Mockup](docs/mockup_dark.png)
+![[LexiconShelf Dark Mode Mockup]](https://github.com/Deema-AL-Maqadma/MOB1-Final_Project-Deema_AL-Maqadma/blob/master/LexiconShelf%20Dark%20Mode%20Mockup.jpeg)
 
 ## Implemented Features & Architecture (Criteria Met)
 1. **Dynamic RecyclerView & Dual Layout Modes (Core)**
