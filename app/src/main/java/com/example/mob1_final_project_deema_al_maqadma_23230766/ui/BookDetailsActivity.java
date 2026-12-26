@@ -1,98 +1,143 @@
 package com.example.mob1_final_project_deema_al_maqadma_23230766.ui;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ShareCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mob1_final_project_deema_al_maqadma_23230766.R;
+import com.example.mob1_final_project_deema_al_maqadma_23230766.data.entity.BookEntity;
 import com.example.mob1_final_project_deema_al_maqadma_23230766.viewmodel.BookViewModel;
 
+import java.util.Locale;
+
+/**
+ * شاشة تفاصيل الكتاب: تعرض البيانات، تحفظ الملاحظات، تنفذ Implicit Intents، وتطلب تأكيد الحذف.
+ */
 public class BookDetailsActivity extends AppCompatActivity {
 
-    private String bookTitle, webUrl, author, category, desc;
-    private int bookId, imageRes;
-    private BookViewModel viewModel;
-    private EditText etNotes;
+    private ImageView ivDetailCover;
+    private TextView tvDetailTitle, tvDetailAuthor, tvDetailMeta, tvDetailDescription;
+    private EditText etPersonalNotes;
+    private Button btnSaveNotes, btnOpenUrl, btnShareBook, btnEditBook, btnDeleteBook;
 
-    @SuppressLint("SetTextI18n")
+    private BookViewModel bookViewModel;
+    private BookEntity currentBook;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_book_details);
 
-        viewModel = new ViewModelProvider(this).get(BookViewModel.class);
+        int bookId = getIntent().getIntExtra(MainActivity.EXTRA_BOOK_ID, -1);
+        if (bookId == -1) {
+            Toast.makeText(this, "Book not found", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
-        TextView tvTitle = findViewById(R.id.tvDetailTitle);
-        TextView tvAuthor = findViewById(R.id.tvDetailAuthor);
-        TextView tvCategory = findViewById(R.id.tvDetailCategory);
-        TextView tvDesc = findViewById(R.id.tvDetailDesc);
-        etNotes = findViewById(R.id.etDetailNotes);
-        Button btnWeb = findViewById(R.id.btnOpenWeb);
-        Button btnShare = findViewById(R.id.btnShareQuote);
-        Button btnSaveNotes = findViewById(R.id.btnSaveNotes);
-        Button btnDelete = findViewById(R.id.btnDeleteBook);
+        initViews();
+        observeBookDetails(bookId);
+        setupActions();
+    }
 
-        // 1. استقبال البيانات عبر Explicit Intent
-        Intent incoming = getIntent();
-        bookId = incoming.getIntExtra("BOOK_ID", -1);
-        bookTitle = incoming.getStringExtra("BOOK_TITLE");
-        author = incoming.getStringExtra("BOOK_AUTHOR");
-        category = incoming.getStringExtra("BOOK_CATEGORY");
-        desc = incoming.getStringExtra("BOOK_DESC");
-        String notes = incoming.getStringExtra("BOOK_NOTES");
-        webUrl = incoming.getStringExtra("BOOK_URL");
-        imageRes = incoming.getIntExtra("BOOK_IMAGE", R.drawable.ic_launcher_background);
+    private void initViews() {
+        ivDetailCover = findViewById(R.id.ivDetailCover);
+        tvDetailTitle = findViewById(R.id.tvDetailTitle);
+        tvDetailAuthor = findViewById(R.id.tvDetailAuthor);
+        tvDetailMeta = findViewById(R.id.tvDetailMeta);
+        tvDetailDescription = findViewById(R.id.tvDetailDescription);
+        etPersonalNotes = findViewById(R.id.etPersonalNotes);
+        btnSaveNotes = findViewById(R.id.btnSaveNotes);
+        btnOpenUrl = findViewById(R.id.btnOpenUrl);
+        btnShareBook = findViewById(R.id.btnShareBook);
+        btnEditBook = findViewById(R.id.btnEditBook);
+        btnDeleteBook = findViewById(R.id.btnDeleteBook);
+    }
 
-        tvTitle.setText(bookTitle);
-        tvAuthor.setText("By " + author);
-        tvCategory.setText(category);
-        tvDesc.setText(desc);
-        etNotes.setText(notes);
+    private void observeBookDetails(int bookId) {
+        bookViewModel = new ViewModelProvider(this).get(BookViewModel.class);
+        bookViewModel.getBookById(bookId).observe(this, book -> {
+            if (book == null) return;
+            currentBook = book;
 
-        // 2. النية الضمنية الأولى: فتح موقع المرجع الخارجي (ACTION_VIEW)
-        btnWeb.setOnClickListener(v -> {
-            if (webUrl != null && !webUrl.isEmpty()) {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(webUrl));
-                startActivity(browserIntent);
+            int coverRes = book.getCoverResId() != 0 ? book.getCoverResId() : R.drawable.ic_book_placeholder;
+            ivDetailCover.setImageResource(coverRes);
+
+            tvDetailTitle.setText(book.getTitle());
+            tvDetailAuthor.setText(book.getAuthor());
+            tvDetailMeta.setText(String.format(Locale.US, "%s • %s • ★ %.1f",
+                    book.getCategory(), book.getReadingStatus(), book.getRating()));
+            tvDetailDescription.setText(book.getDescription());
+
+            if (etPersonalNotes.getText().toString().isEmpty() && book.getPersonalNotes() != null) {
+                etPersonalNotes.setText(book.getPersonalNotes());
             }
         });
+    }
 
-        // 3. النية الضمنية الثانية: مشاركة ملخص الكتاب (ACTION_SEND)
-        btnShare.setOnClickListener(v -> {
-            String shareBody = "Check out this book: " + bookTitle + "\nSummary: " + desc;
-            ShareCompat.IntentBuilder.from(this)
-                    .setType("text/plain")
-                    .setChooserTitle("Share Book Summary")
-                    .setText(shareBody)
-                    .startChooser();
-        });
-
-        // 4. تعديل الملاحظات في قاعدة البيانات Room (CRUD: Update)
+    private void setupActions() {
+        // حفظ الملاحظات الشخصية في Room
         btnSaveNotes.setOnClickListener(v -> {
-            String updatedNotes = etNotes.getText().toString();
-            Book updatedBook = new Book(bookTitle, author, category, desc, updatedNotes, webUrl, imageRes);
-            updatedBook.setId(bookId);
-            viewModel.update(updatedBook); // حفظ التعديل في قاعدة البيانات الحقيقية
-            Toast.makeText(this, "Notes updated in Room Database!", Toast.LENGTH_SHORT).show();
-            finish();
+            if (currentBook == null) return;
+            currentBook.setPersonalNotes(etPersonalNotes.getText().toString().trim());
+            bookViewModel.updateBook(currentBook);
+            Toast.makeText(this, "Notes saved to Room DB", Toast.LENGTH_SHORT).show();
         });
 
-        // 5. حذف الكتاب نهائياً من قاعدة البيانات Room (CRUD: Delete)
-        btnDelete.setOnClickListener(v -> {
-            Book bookToDelete = new Book(bookTitle, author, category, desc, etNotes.getText().toString(), webUrl, imageRes);
-            bookToDelete.setId(bookId);
-            viewModel.delete(bookToDelete); // حذف السجل من SQLite
-            Toast.makeText(this, "Book deleted successfully from Room!", Toast.LENGTH_SHORT).show();
-            finish();
+        // Implicit Intent 1: فتح رابط المرجع
+        btnOpenUrl.setOnClickListener(v -> {
+            if (currentBook == null || currentBook.getResourceUrl() == null || currentBook.getResourceUrl().isEmpty()) {
+                Toast.makeText(this, "No reference URL available", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(currentBook.getResourceUrl()));
+            startActivity(intent);
         });
+
+        // Implicit Intent 2: مشاركة الكتاب والملاحظات
+        btnShareBook.setOnClickListener(v -> {
+            if (currentBook == null) return;
+            String shareText = currentBook.getTitle() + " by " + currentBook.getAuthor()
+                    + "\nNotes: " + etPersonalNotes.getText().toString().trim();
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+            startActivity(Intent.createChooser(shareIntent, "Share Book"));
+        });
+
+        // Explicit Intent: فتح شاشة التعديل
+        btnEditBook.setOnClickListener(v -> {
+            if (currentBook == null) return;
+            Intent intent = new Intent(this, AddEditBookActivity.class);
+            intent.putExtra(AddEditBookActivity.EXTRA_EDIT_BOOK_ID, currentBook.getId());
+            startActivity(intent);
+        });
+
+        // تأكيد الحذف عبر AlertDialog قبل الحذف الفعلي
+        btnDeleteBook.setOnClickListener(v -> showDeleteConfirmationDialog());
+    }
+
+    private void showDeleteConfirmationDialog() {
+        if (currentBook == null) return;
+
+        new AlertDialog.Builder(this)
+                .setTitle("Confirm Deletion")
+                .setMessage("Are you sure you want to delete \"" + currentBook.getTitle() + "\" from LexiconShelf?")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    bookViewModel.deleteBook(currentBook);
+                    Toast.makeText(this, "Book deleted from Room DB", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .show();
     }
 }

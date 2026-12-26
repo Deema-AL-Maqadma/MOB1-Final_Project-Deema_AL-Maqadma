@@ -12,4 +12,6 @@
     <string name="add_new_book">Add New Book</string>
     <string name="grid_view">Grid View</string>
     <string name="bookvault_library">BookVault Library</string>
+    <string name="linear_view">Linear View</string>
+    <string name="book_subtitle">Multi-Domain Book Vault</string>
 </resources>
